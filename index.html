@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Smart - Literasi Digital untuk Mahasiswa</title>
+    <meta name="description" content="Media pembelajaran interaktif literasi digital untuk mahasiswa. Pahami konsep dasar, manfaat, dan penerapan praktis literasi digital secara mandiri.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+    <!-- Ambient Light Effects (Background) -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- App Wrapper -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="logo-icon">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    <span class="logo-text">Digital<span class="text-highlight">Smart</span></span>
+                </div>
+                <button class="close-sidebar-btn" id="closeSidebar" aria-label="Close menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#home" class="nav-item active" data-page="home">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    <span>Beranda</span>
+                </a>
+                <a href="#materi" class="nav-item" data-page="materi">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    <span>Materi Belajar</span>
+                </a>
+                <a href="#aktivitas" class="nav-item" data-page="aktivitas">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    <span>Aktivitas & Kuis</span>
+                </a>
+                <a href="#evaluasi" class="nav-item" data-page="evaluasi">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <span>Evaluasi Mandiri</span>
+                </a>
+                <a href="#referensi" class="nav-item" data-page="referensi">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                    <span>Referensi</span>
+                </a>
+            </nav>
+
+            <!-- Learning Progress Card -->
+            <div class="progress-card">
+                <div class="progress-info">
+                    <span class="progress-title">Progres Belajar</span>
+                    <span class="progress-percentage" id="progressPercentage">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <span class="stat-val" id="completedModules">0/3</span>
+                        <span class="stat-lbl">Materi</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-val" id="quizCompletedStatus">0/2</span>
+                        <span class="stat-lbl">Aktivitas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Sidebar -->
+            <div class="sidebar-footer">
+                <p>&copy; 2026 Digital Smart</p>
+                <p class="sub-credit">Bahan Ajar Mahasiswa</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="menu-btn" id="openSidebar" aria-label="Open menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <h1 class="page-title" id="pageTitle">Beranda</h1>
+                </div>
+                
+                <div class="navbar-right">
+                    <!-- Theme Toggle -->
+                    <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle light/dark mode">
+                        <!-- Sun Icon -->
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <!-- Moon Icon -->
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </button>
+                    <!-- User Status Profile -->
+                    <div class="user-badge">
+                        <div class="user-avatar">M</div>
+                        <span class="user-name" id="displayUsername">Mahasiswa</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Views -->
+            <div class="content-body">
+                
+                <!-- PAGE 1: HOME -->
+                <section id="page-home" class="page-view active">
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <div class="welcome-tag">✨ BAHAN AJAR INTERAKTIF</div>
+                            <h2 class="hero-title">Digital Smart: Literasi Digital untuk Mahasiswa</h2>
+                            <p class="hero-description">
+                                Tingkatkan kompetensi dan kecerdasan digital Anda. Kuasai etika, keamanan, dan kecakapan dalam berteknologi demi kesuksesan akademik dan masa depan karir Anda.
+                            </p>
+                            <div class="hero-cta-group">
+                                <button class="btn btn-primary btn-lg" onclick="navigateTo('materi')">
+                                    Mulai Belajar
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="btn-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                </button>
+                                <button class="btn btn-secondary btn-lg" onclick="navigateTo('evaluasi')">Evaluasi Mandiri</button>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="visual-wrapper">
+                                <img src="assets/hero.jpg" alt="Digital Literacy Illustration" class="hero-img">
+                                <div class="floating-badge badge-1">
+                                    <span class="badge-icon">🔒</span>
+                                    <div>
+                                        <h4>Digital Safety</h4>
+                                        <p>Data Aman</p>
+                                    </div>
+                                </div>
+                                <div class="floating-badge badge-2">
+                                    <span class="badge-icon">🧠</span>
+                                    <div>
+                                        <h4>Digital Ethics</h4>
+                                        <p>Bijak & Etis</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Learning Objectives / Tujuan Pembelajaran -->
+                    <div class="section-title-wrapper">
+                        <span class="section-subtitle">Tujuan Pembelajaran</span>
+                        <h3 class="section-main-title">Apa Yang Akan Anda Pelajari?</h3>
+                    </div>
+
+                    <div class="goals-grid">
+                        <div class="goal-card">
+                            <div class="goal-icon-wrapper color-blue">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="goal-icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                            </div>
+                            <h4 class="goal-card-title">Konsep Dasar Literasi</h4>
+                            <p class="goal-card-desc">Memahami esensi literasi digital melampaui sekadar mengoperasikan perangkat teknologi dasar.</p>
+                        </div>
+                        
+                        <div class="goal-card">
+                            <div class="goal-icon-wrapper color-indigo">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="goal-icon"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            </div>
+                            <h4 class="goal-card-title">Pilar Penting & Manfaat</h4>
+                            <p class="goal-card-desc">Mempelajari manfaat nyata literasi digital bagi kehidupan sosial, akademis, dan profesional.</p>
+                        </div>
+
+                        <div class="goal-card">
+                            <div class="goal-icon-wrapper color-purple">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="goal-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                            </div>
+                            <h4 class="goal-card-title">Penerapan Riil</h4>
+                            <p class="goal-card-desc">Menganalisis studi kasus nyata cara menyaring hoaks, etika akademik, dan pengamanan sandi.</p>
+                        </div>
+
+                        <div class="goal-card">
+                            <div class="goal-icon-wrapper color-cyan">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="goal-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                            </div>
+                            <h4 class="goal-card-title">Evaluasi Komprehensif</h4>
+                            <p class="goal-card-desc">Mengukur pemahaman Anda melalui kuis langsung, refleksi opini, dan tes kelulusan formal.</p>
+                        </div>
+                    </div>
+
+                    <!-- Intro Info Box -->
+                    <div class="intro-info-banner">
+                        <div class="banner-body">
+                            <h3>👋 Ingin mempersonalisasi nama Anda?</h3>
+                            <p>Masukkan nama Anda agar tercetak di Sertifikat Kelulusan nanti!</p>
+                            <div class="input-inline-group">
+                                <input type="text" id="usernameInput" placeholder="Masukkan nama lengkap Anda..." aria-label="Nama Lengkap">
+                                <button class="btn btn-primary" id="saveNameBtn">Simpan</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAGE 2: MATERI -->
+                <section id="page-materi" class="page-view">
+                    <!-- Tabs Header for Subtopics -->
+                    <div class="materi-tabs-container">
+                        <button class="materi-tab active" data-sub="pengertian">
+                            <span class="tab-num">01</span> Pengertian & Pilar
+                        </button>
+                        <button class="materi-tab" data-sub="manfaat">
+                            <span class="tab-num">02</span> Manfaat & Urgensi
+                        </button>
+                        <button class="materi-tab" data-sub="penerapan">
+                            <span class="tab-num">03</span> Contoh & Penerapan
+                        </button>
+                    </div>
+
+                    <!-- SUBTOPIC 1: PENGERTIAN -->
+                    <div id="sub-pengertian" class="subtopic-content active">
+                        <div class="materi-grid">
+                            <div class="materi-article">
+                                <span class="tag-accent">SUBTOPIK 01</span>
+                                <h2>Apa itu Literasi Digital?</h2>
+                                <p class="lead-text">
+                                    Literasi digital bukan hanya kemampuan menggunakan komputer, menelusuri web, atau mengetik cepat. Lebih jauh dari itu, literasi digital mencakup kemampuan kognitif, sosial, dan etis untuk mengolah informasi digital.
+                                    Menurut Paul Gilster (1997), literasi digital didefinisikan sebagai kemampuan memahami dan menggunakan informasi dari berbagai sumber digital dalam kehidupan sehari-hari secara kritis.
+                                </p>
+                                <p>
+                                    Sebagai mahasiswa, literasi digital merupakan modal utama dalam menyaring lautan informasi akademis, memvalidasi fakta, menyusun karya ilmiah secara jujur, serta berinteraksi secara global di dunia maya.
+                                </p>
+
+                                <div class="infographic-container">
+                                    <h3>💡 4 Pilar Literasi Digital (Kominfo RI)</h3>
+                                    <p class="info-desc">Untuk mengukur kecakapan digital masyarakat, Kementerian Komunikasi dan Informatika merumuskan 4 pilar utama:</p>
+                                    
+                                    <div class="pilar-grid">
+                                        <div class="pilar-item hover-effect">
+                                            <div class="pilar-header">
+                                                <span class="pilar-icon">💻</span>
+                                                <h4>Digital Skills (Cakap)</h4>
+                                            </div>
+                                            <p>Kemampuan individu dalam mengetahui, memahami, dan menggunakan perangkat keras serta perangkat lunak TIK dalam kehidupan sehari-hari.</p>
+                                        </div>
+                                        <div class="pilar-item hover-effect">
+                                            <div class="pilar-header">
+                                                <span class="pilar-icon">⚖️</span>
+                                                <h4>Digital Ethics (Etika)</h4>
+                                            </div>
+                                            <p>Kemampuan menyadari, mencontohkan, menyesuaikan diri, merasionalkan, mengindahkan, dan mengembangkan tata kelola etika digital (netiket).</p>
+                                        </div>
+                                        <div class="pilar-item hover-effect">
+                                            <div class="pilar-header">
+                                                <span class="pilar-icon">🇲🇨</span>
+                                                <h4>Digital Culture (Budaya)</h4>
+                                            </div>
+                                            <p>Kemampuan membaca, menguraikan, membiasakan, membangun, dan memeriksa wawasan kebangsaan, Pancasila, dan Bhinneka Tunggal Ika dalam beraktivitas digital.</p>
+                                        </div>
+                                        <div class="pilar-item hover-effect">
+                                            <div class="pilar-header">
+                                                <span class="pilar-icon">🔒</span>
+                                                <h4>Digital Safety (Aman)</h4>
+                                            </div>
+                                            <p>Kemampuan mengenali, mempolakan, menerapkan, menganalisis, menimbang, meningkatkan kesadaran perlindungan data pribadi dan keamanan digital.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="materi-sidebar">
+                                <!-- Fast Fact Widget -->
+                                <div class="sidebar-widget quote-widget">
+                                    <h4>💡 Tahukah Anda?</h4>
+                                    <p>"Menurut UNESCO, literasi digital di abad 21 dipandang setara dengan kemampuan membaca, menulis, dan berhitung tradisional, karena menjadi penentu inklusi sosial dan ekonomi."</p>
+                                </div>
+                                <!-- Video Box -->
+                                <div class="sidebar-widget video-widget">
+                                    <h4>🎥 Video Pembelajaran</h4>
+                                    <p>Simak penjelasan konsep literasi digital melalui video berikut:</p>
+                                    <div class="youtube-player-card">
+                                        <iframe src="https://www.youtube.com/embed/5Hl2E4kUedA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Navigation Module Buttons -->
+                        <div class="materi-footer-nav">
+                            <span></span>
+                            <button class="btn btn-primary" onclick="switchSubtopic('manfaat')">
+                                Lanjut: Manfaat & Urgensi
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SUBTOPIC 2: MANFAAT -->
+                    <div id="sub-manfaat" class="subtopic-content">
+                        <div class="materi-grid">
+                            <div class="materi-article">
+                                <span class="tag-accent">SUBTOPIK 02</span>
+                                <h2>Manfaat Literasi Digital bagi Mahasiswa</h2>
+                                <p class="lead-text">
+                                    Di era perkuliahan modern, literasi digital bukan lagi sekadar pelengkap, melainkan kebutuhan primer yang memengaruhi performa akademik dan pembentukan karakter digital mahasiswa.
+                                </p>
+                                
+                                <div class="benefits-vertical-list">
+                                    <div class="benefit-item">
+                                        <div class="benefit-num">1</div>
+                                        <div class="benefit-info">
+                                            <h3>Efisiensi Akademis & Pencarian Informasi Valid</h3>
+                                            <p>Mempermudah mahasiswa mencari jurnal ilmiah terakreditasi, e-book, dan data valid menggunakan database tepercaya seperti Google Scholar, Scopus, dan Perpusnas, serta memilah opini subyektif dari fakta ilmiah.</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <div class="benefit-num">2</div>
+                                        <div class="benefit-info">
+                                            <h3>Keamanan Identitas & Data Pribadi</h3>
+                                            <p>Mencegah mahasiswa dari bahaya kejahatan siber seperti phishing, malware, dan pencurian data dengan memahami teknik enkripsi sandi, pemakaian VPN, pengaktifan 2-Factor Authentication (2FA), serta menjaga data privasi.</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <div class="benefit-num">3</div>
+                                        <div class="benefit-info">
+                                            <h3>Kolaborasi Tanpa Batas Ruang</h3>
+                                            <p>Mengoptimalkan pengerjaan tugas kelompok dengan memanfaatkan cloud collaboration (Google Docs, Office 365, Notion) secara efisien dan etis, meningkatkan kemampuan komunikasi interpersonal jarak jauh.</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <div class="benefit-num">4</div>
+                                        <div class="benefit-info">
+                                            <h3>Peluang Karir & Personal Branding</h3>
+                                            <p>Mengembangkan jejak digital yang positif melalui LinkedIn, GitHub, atau portfolio digital lainnya yang sangat dicari oleh perekrut kerja saat ini di era digitalisasi industri.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="materi-sidebar">
+                                <div class="sidebar-widget stats-widget">
+                                    <h4>📊 Statistik Digital</h4>
+                                    <div class="stat-highlight">
+                                        <span class="stat-num">204M+</span>
+                                        <span class="stat-lbl-sub">Pengguna Internet di Indonesia (2024)</span>
+                                    </div>
+                                    <p class="stat-desc">Namun, survei menunjukan tingkat literasi digital kita masih berada di level "sedang". Peran mahasiswa sangat krusial sebagai roda penggerak literasi digital masyarakat.</p>
+                                </div>
+                                <div class="sidebar-widget interactive-checklist">
+                                    <h4>☑️ Checklist Kesadaran Digital</h4>
+                                    <p class="check-tip">Apakah Anda sudah menerapkan hal ini?</p>
+                                    <label class="check-label">
+                                        <input type="checkbox" class="checklist-item">
+                                        <span>Gunakan password berbeda tiap akun</span>
+                                    </label>
+                                    <label class="check-label">
+                                        <input type="checkbox" class="checklist-item">
+                                        <span>Aktifkan 2FA (Verifikasi 2 Langkah)</span>
+                                    </label>
+                                    <label class="check-label">
+                                        <input type="checkbox" class="checklist-item">
+                                        <span>Selalu verifikasi ulang berita heboh</span>
+                                    </label>
+                                    <label class="check-label">
+                                        <input type="checkbox" class="checklist-item">
+                                        <span>Menghargai hak cipta & lisensi gambar</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Module Buttons -->
+                        <div class="materi-footer-nav">
+                            <button class="btn btn-secondary" onclick="switchSubtopic('pengertian')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                                Kembali
+                            </button>
+                            <button class="btn btn-primary" onclick="switchSubtopic('penerapan')">
+                                Lanjut: Contoh & Penerapan
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SUBTOPIC 3: PENERAPAN -->
+                    <div id="sub-penerapan" class="subtopic-content">
+                        <div class="materi-grid">
+                            <div class="materi-article">
+                                <span class="tag-accent">SUBTOPIK 03</span>
+                                <h2>Contoh Kasus & Penerapan Sehari-hari</h2>
+                                <p class="lead-text">
+                                    Bagaimana cara membedakan orang yang cerdas secara digital dengan yang tidak? Mari kita amati penerapan nyatanya di lingkungan kampus.
+                                </p>
+                                
+                                <div class="accordion-container">
+                                    <div class="accordion-item active">
+                                        <button class="accordion-header">
+                                            <span>📚 Kasus A: Menyaring Berita Hoax & Misinformasi</span>
+                                            <span class="accordion-arrow">▼</span>
+                                        </button>
+                                        <div class="accordion-body">
+                                            <p><strong>Skenario:</strong> Menerima pesan berantai di grup WA angkatan mengenai "Pembatalan Beasiswa Kampus Secara Mendadak karena Kehabisan Dana".</p>
+                                            <p class="solution"><strong>Tindakan Literasi Digital:</strong></p>
+                                            <ul>
+                                                <li>Jangan langsung membagikan (share) informasi heboh tersebut.</li>
+                                                <li>Lakukan <strong>cek silang fakta</strong> melalui kanal web resmi kampus atau akun sosial media biro kemahasiswaan yang bercentang biru.</li>
+                                                <li>Gunakan situs web cek fakta independen (seperti mafindo, cekfakta.com) apabila pesan menyangkut isu nasional.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item">
+                                        <button class="accordion-header">
+                                            <span>✍️ Kasus B: Etika Berkomunikasi dengan Dosen</span>
+                                            <span class="accordion-arrow">▼</span>
+                                        </button>
+                                        <div class="accordion-body">
+                                            <p><strong>Skenario:</strong> Ingin menanyakan hasil perbaikan tugas kuliah kepada dosen melalui WhatsApp.</p>
+                                            <p class="solution"><strong>Tindakan Literasi Digital (Digital Ethics):</strong></p>
+                                            <ul>
+                                                <li>Kirim pesan pada jam kerja (hindari larat malam atau akhir pekan).</li>
+                                                <li>Ucapkan salam, sebutkan nama lengkap, NIM, dan kelas dengan sopan.</li>
+                                                <li>Sampaikan maksud dengan ringkas, jelas, dan gunakan bahasa Indonesia yang baku tanpa singkatan berlebihan (seperti "yg", "dgn", "otw").</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item">
+                                        <button class="accordion-header">
+                                            <span>🛡️ Kasus C: Menghindari Phishing & Pembajakan Akun</span>
+                                            <span class="accordion-arrow">▼</span>
+                                        </button>
+                                        <div class="accordion-body">
+                                            <p><strong>Skenario:</strong> Mendapatkan email penawaran kuota internet gratis 100GB dari pengirim misterius dengan nama domain "kampus-admin@gmail-support.xyz".</p>
+                                            <p class="solution"><strong>Tindakan Literasi Digital (Digital Safety):</strong></p>
+                                            <ul>
+                                                <li>Periksa alamat email pengirim. Kampus resmi menggunakan domain institusi (misal: <code>admin@ipb.ac.id</code> atau <code>support@ui.ac.id</code>), bukan Gmail gratisan.</li>
+                                                <li>Jangan mengklik tautan di dalam email yang meminta memasukkan NIM dan password sistem akademik (SIAKAD).</li>
+                                                <li>Laporkan email tersebut sebagai spam/phishing.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="materi-sidebar">
+                                <div class="sidebar-widget do-dont-widget">
+                                    <h4>💡 Tips Ringkas</h4>
+                                    <div class="split-list">
+                                        <div class="list-do">
+                                            <h5>DO:</h5>
+                                            <ul>
+                                                <li>Sebutkan sumber referensi.</li>
+                                                <li>Hargai privasi orang lain.</li>
+                                                <li>Berpikir kritis sebelum share.</li>
+                                            </ul>
+                                        </div>
+                                        <div class="list-dont">
+                                            <h5>DON'T:</h5>
+                                            <ul>
+                                                <li>Copas tulisan bulat-bulat (Plagiat).</li>
+                                                <li>Menyebar hoax & ujaran kebencian.</li>
+                                                <li>Gunakan Wi-Fi publik tanpa VPN untuk transaksi sensitif.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Module Buttons -->
+                        <div class="materi-footer-nav">
+                            <button class="btn btn-secondary" onclick="switchSubtopic('manfaat')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                                Kembali
+                            </button>
+                            <button class="btn btn-primary" onclick="navigateTo('aktivitas')">
+                                Lanjut ke Kuis & Refleksi
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAGE 3: AKTIVITAS & KUIS -->
+                <section id="page-aktivitas" class="page-view">
+                    <div class="activity-grid">
+                        
+                        <!-- Mini Quiz Card -->
+                        <div class="card-glass activity-card">
+                            <div class="activity-header">
+                                <span class="badge-activity color-blue">Kuis Mini</span>
+                                <h2>Menguji Pemahaman Materi</h2>
+                                <p>Jawab pertanyaan berikut secara instan untuk melatih daya kritis Anda.</p>
+                            </div>
+                            
+                            <div id="mini-quiz-box" class="quiz-interactive-body">
+                                <div class="quiz-question-box">
+                                    <span class="q-number" id="miniQNum">Soal 1 dari 3</span>
+                                    <h3 id="miniQuestion">Memuat pertanyaan...</h3>
+                                </div>
+                                <div class="quiz-options-list" id="miniOptions">
+                                    <!-- Dynamic options insertion -->
+                                </div>
+                                <div class="quiz-feedback-box hidden" id="miniFeedback">
+                                    <span class="feedback-status" id="feedbackIcon">✅ Benar!</span>
+                                    <p class="feedback-desc" id="feedbackText">Penjelasan jawaban di sini...</p>
+                                    <button class="btn btn-primary btn-sm" id="nextMiniQBtn">Lanjut Soal</button>
+                                </div>
+                            </div>
+
+                            <div id="mini-quiz-result" class="quiz-result-body hidden">
+                                <div class="result-celebration">🎉</div>
+                                <h3>Hebat! Kuis Mini Selesai</h3>
+                                <p>Skor Anda: <strong id="miniQuizScore">0/3</strong></p>
+                                <button class="btn btn-primary btn-sm" id="restartMiniQuizBtn">Ulangi Kuis</button>
+                            </div>
+                        </div>
+
+                        <!-- Reflection Journal -->
+                        <div class="card-glass activity-card">
+                            <div class="activity-header">
+                                <span class="badge-activity color-purple">Refleksi Mandiri</span>
+                                <h2>Jurnal Refleksi Literasi</h2>
+                                <p>Tuliskan opini atau langkah konkret Anda terkait literasi digital demi meningkatkan kesadaran diri.</p>
+                            </div>
+
+                            <div class="reflection-body">
+                                <div class="reflection-prompt">
+                                    <p><strong>Pertanyaan Refleksi:</strong></p>
+                                    <p id="reflectionPromptText">"Menurut Anda, apa tantangan terbesar yang dihadapi mahasiswa Indonesia dalam menjaga keamanan data pribadi dan etika berkomunikasi digital di media sosial saat ini?"</p>
+                                </div>
+                                <div class="form-group">
+                                    <textarea id="reflectionInput" rows="5" placeholder="Tulis opini kritis Anda di sini (minimal 30 kata)..."></textarea>
+                                </div>
+                                <button class="btn btn-primary" id="saveReflectionBtn">Simpan Refleksi</button>
+
+                                <div class="saved-reflections-container">
+                                    <h4>📔 Riwayat Jurnal Refleksi Anda</h4>
+                                    <div id="noReflectionsMsg" class="no-data-msg">Belum ada refleksi yang disimpan.</div>
+                                    <div id="reflectionsList" class="reflections-list">
+                                        <!-- Saved reflections template -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAGE 4: EVALUASI MANDIRI -->
+                <section id="page-evaluasi" class="page-view">
+                    <!-- Intro Setup State -->
+                    <div id="eval-intro-card" class="card-glass eval-card">
+                        <div class="eval-hero-header">
+                            <div class="badge-activity color-indigo">UAS / EVALUASI AKHIR</div>
+                            <h2>Evaluasi Pemahaman Literasi Digital</h2>
+                            <p>Evaluasi resmi untuk menguji kompetensi literasi digital Anda. Selesaikan minimal 5 soal pilihan ganda secara mandiri.</p>
+                        </div>
+                        <div class="eval-rules-box">
+                            <h4>📋 Aturan Evaluasi:</h4>
+                            <ul>
+                                <li>Ada 5 soal pilihan ganda acak yang harus dijawab.</li>
+                                <li>Setiap soal hanya memiliki satu jawaban benar.</li>
+                                <li>Anda harus mendapatkan skor minimal 80% (4 dari 5 benar) untuk mendapatkan sertifikat kelulusan.</li>
+                                <li>Pastikan nama Anda di Beranda sudah sesuai agar sertifikat tercetak rapi.</li>
+                            </ul>
+                        </div>
+                        <div class="eval-action-box">
+                            <button class="btn btn-primary btn-lg" id="startEvalBtn">Mulai Evaluasi Sekarang</button>
+                        </div>
+                    </div>
+
+                    <!-- Evaluation Active State -->
+                    <div id="eval-active-card" class="card-glass eval-card hidden">
+                        <div class="eval-progress-header">
+                            <div class="eval-progress-text">Soal <span id="evalCurrentIndex">1</span> dari <span id="evalTotalCount">5</span></div>
+                            <div class="eval-progress-bar-container">
+                                <div class="eval-progress-bar" id="evalBar" style="width: 20%"></div>
+                            </div>
+                        </div>
+                        <div class="eval-question-area">
+                            <h3 id="evalQuestionText">Pertanyaan evaluasi?</h3>
+                            <div class="eval-options-container" id="evalOptionsContainer">
+                                <!-- Option buttons dynamic -->
+                            </div>
+                        </div>
+                        <div class="eval-footer-nav">
+                            <button class="btn btn-secondary" id="evalPrevBtn" disabled>Sebelumnya</button>
+                            <button class="btn btn-primary" id="evalNextBtn">Selanjutnya</button>
+                        </div>
+                    </div>
+
+                    <!-- Evaluation Results & Certificate State -->
+                    <div id="eval-result-card" class="card-glass eval-card hidden">
+                        <div class="eval-result-grid">
+                            <div class="result-details-panel">
+                                <span class="badge-activity color-green">HASIL AKHIR</span>
+                                <h2>Skor Hasil Evaluasi Anda</h2>
+                                <div class="circular-score-wrapper">
+                                    <svg viewBox="0 0 36 36" class="circular-chart">
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <path class="circle" id="circleProgress" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <text x="18" y="20.3" class="percentage" id="scorePercentVal">0%</text>
+                                    </svg>
+                                </div>
+                                <div class="result-summary-text">
+                                    <p>Skor Anda: <strong id="scoreFractionVal">0/5</strong></p>
+                                    <p id="evalFeedbackText">Silakan mengulangi pembelajaran apabila skor Anda belum mencukupi batas kelulusan.</p>
+                                </div>
+                                <div class="result-action-buttons">
+                                    <button class="btn btn-secondary" id="restartEvalBtn">Ulangi Evaluasi</button>
+                                    <button class="btn btn-primary" id="showCertificateBtn">Lihat Sertifikat</button>
+                                </div>
+                            </div>
+
+                            <div class="certificate-preview-panel hidden" id="certificatePanel">
+                                <h3>🏆 Sertifikat Digital Kelulusan</h3>
+                                <p>Sertifikat ini diberikan secara digital atas kesuksesan menyelesaikan seluruh modul evaluasi dengan nilai memuaskan.</p>
+                                
+                                <!-- Certificate Frame Printable -->
+                                <div class="certificate-frame" id="certificateFrame">
+                                    <div class="cert-border-outer"></div>
+                                    <div class="cert-border-inner"></div>
+                                    <div class="cert-content">
+                                        <div class="cert-badge">📜</div>
+                                        <div class="cert-header">SERTIFIKAT KELULUSAN</div>
+                                        <div class="cert-sub">Diberikan Kepada Mahasiswa Berprestasi:</div>
+                                        <div class="cert-name" id="certName">NAMA MAHASISWA</div>
+                                        <div class="cert-desc">Atas partisipasi aktif dan kelulusan dengan nilai memuaskan dalam materi pembelajaran</div>
+                                        <div class="cert-topic">Digital Smart: Literasi Digital untuk Mahasiswa</div>
+                                        
+                                        <div class="cert-footer">
+                                            <div class="cert-signature-col">
+                                                <span class="cert-date" id="certDate">26 Juni 2026</span>
+                                                <span class="cert-label">Tanggal Kelulusan</span>
+                                            </div>
+                                            <div class="cert-signature-col">
+                                                <span class="cert-sign">Digital Smart Ed.</span>
+                                                <span class="cert-label">Bahan Ajar Interaktif</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-primary btn-iconic" onclick="window.print()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                                    Cetak Sertifikat
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAGE 5: REFERENSI -->
+                <section id="page-referensi" class="page-view">
+                    <div class="card-glass ref-card">
+                        <div class="ref-header">
+                            <span class="badge-activity color-cyan">DAFTAR PUSTAKA</span>
+                            <h2>Referensi Materi Pembelajaran</h2>
+                            <p>Sumber referensi ilmiah, modul, dan buku yang digunakan dalam menyusun bahan ajar literasi digital mahasiswa.</p>
+                        </div>
+                        
+                        <div class="ref-list">
+                            <div class="ref-item">
+                                <div class="ref-badge-index">1</div>
+                                <div class="ref-text">
+                                    <strong>Kementerian Komunikasi dan Informatika RI (Kominfo).</strong> (2021). <em>Modul Literasi Digital: Cakap Digital, Budaya Digital, Etika Digital, Aman Digital.</em> Jakarta: Direktorat Jenderal Aplikasi Informatika.
+                                </div>
+                            </div>
+                            
+                            <div class="ref-item">
+                                <div class="ref-badge-index">2</div>
+                                <div class="ref-text">
+                                    <strong>Gilster, P.</strong> (1997). <em>Digital Literacy.</em> New York: John Wiley & Sons, Inc. 
+                                </div>
+                            </div>
+
+                            <div class="ref-item">
+                                <div class="ref-badge-index">3</div>
+                                <div class="ref-text">
+                                    <strong>UNESCO.</strong> (2018). <em>A Global Framework of Reference on Digital Literacy Skills for Indicator 4.4.2.</em> Montreal: UNESCO Institute for Statistics.
+                                </div>
+                            </div>
+
+                            <div class="ref-item">
+                                <div class="ref-badge-index">4</div>
+                                <div class="ref-text">
+                                    <strong>Mafindo (Masyarakat Anti Fitnah Indonesia).</strong> <em>Portal Verifikasi Hoaks Terpercaya Cekfakta.com</em>. Diakses dari <a href="https://cekfakta.com" target="_blank" rel="noopener noreferrer">https://cekfakta.com</a>.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ref-note-box">
+                            <p><strong>💡 Catatan Tambahan:</strong></p>
+                            <p>
+                                Bahan ajar digital interaktif ini dikembangkan untuk keperluan pengajaran mahasiswa guna memenuhi kurikulum kompetensi umum literasi digital. Seluruh data dan informasi bersifat edukatif.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
